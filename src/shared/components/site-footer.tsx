@@ -35,6 +35,7 @@ export const SiteFooter = () => (
       </ul>
 
       <p className="text-muted-foreground text-sm">
+        {/* oxlint-disable-next-line react/purity -- server component, rendered once at build time */}
         © {new Date().getFullYear()} MIT Licensed
       </p>
     </div>
