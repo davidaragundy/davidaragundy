@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import {
   PROJECTS_DESCRIPTION,
   PROJECTS_TITLE,
+  RSS_ALTERNATE,
   SITE_LOCALE,
   SITE_NAME,
   X_HANDLE,
@@ -13,7 +14,7 @@ import { Projects } from "@/features/projects/components/projects";
 export const metadata: Metadata = {
   title: PROJECTS_TITLE,
   description: PROJECTS_DESCRIPTION,
-  alternates: { canonical: "/projects" },
+  alternates: { canonical: "/projects", types: RSS_ALTERNATE },
   openGraph: {
     title: PROJECTS_TITLE,
     description: PROJECTS_DESCRIPTION,

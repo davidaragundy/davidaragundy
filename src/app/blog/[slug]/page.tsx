@@ -11,6 +11,7 @@ import {
   AVATAR_URL,
   BASE_URL,
   SITE_LOCALE,
+  RSS_ALTERNATE,
   SITE_NAME,
   X_HANDLE,
 } from "@/shared/constants/app";
@@ -34,7 +35,7 @@ export async function generateMetadata(
   const { slug } = await props.params;
   const post = await getPost(slug);
 
-  if (!post) return {};
+  if (!post) return { robots: { index: false } };
 
   const { title, publishedAt, summary } = post.metadata;
   const url = `/blog/${slug}`;
@@ -44,7 +45,7 @@ export async function generateMetadata(
     description: summary,
     alternates: {
       canonical: url,
-      types: { "text/markdown": `${url}.md` },
+      types: { "text/markdown": `${url}.md`, ...RSS_ALTERNATE },
     },
     openGraph: {
       title,
