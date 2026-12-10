@@ -7,8 +7,6 @@ import {
 
 import { getPosts } from "@/features/blog/queries/get-posts";
 
-export const dynamic = "force-static";
-
 const escapeXml = (value: string) =>
   value.replace(/[<>&'"]/g, (char) => {
     switch (char) {

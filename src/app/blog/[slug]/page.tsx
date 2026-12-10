@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { Separator } from "@/shared/components/ui/separator";
 import { JsonLd } from "@/shared/components/json-ld";
@@ -10,6 +11,7 @@ import {
   AVATAR_URL,
   BASE_URL,
   SITE_LOCALE,
+  RSS_ALTERNATE,
   SITE_NAME,
   X_HANDLE,
 } from "@/shared/constants/app";
@@ -17,10 +19,9 @@ import { PERSON_REFERENCE } from "@/shared/constants/schema";
 
 import { CustomMDX } from "@/features/blog/components/custom-mdx";
 import { PostMeta } from "@/features/blog/components/post-meta";
+import { PostSkeleton } from "@/features/blog/components/post-skeleton";
 import { getPost, getPosts } from "@/features/blog/queries/get-posts";
 import { getReadTime } from "@/features/blog/utils/read-time";
-
-export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const posts = await getPosts();
@@ -34,7 +35,7 @@ export async function generateMetadata(
   const { slug } = await props.params;
   const post = await getPost(slug);
 
-  if (!post) return {};
+  if (!post) return { robots: { index: false } };
 
   const { title, publishedAt, summary } = post.metadata;
   const url = `/blog/${slug}`;
@@ -44,7 +45,7 @@ export async function generateMetadata(
     description: summary,
     alternates: {
       canonical: url,
-      types: { "text/markdown": `${url}.md` },
+      types: { "text/markdown": `${url}.md`, ...RSS_ALTERNATE },
     },
     openGraph: {
       title,
@@ -66,8 +67,24 @@ export async function generateMetadata(
   };
 }
 
-export default async function Page(props: PageProps<"/blog/[slug]">) {
-  const { slug } = await props.params;
+// The slug is read inside Suspense so every link to a post can share one
+// prefetched shell (Partial Prefetching); the post itself streams in.
+export default function Page(props: PageProps<"/blog/[slug]">) {
+  return (
+    <section className="mx-auto flex w-full max-w-2xl flex-col">
+      <Suspense fallback={<PostSkeleton />}>
+        <Post params={props.params} />
+      </Suspense>
+    </section>
+  );
+}
+
+const Post = async ({
+  params,
+}: {
+  params: PageProps<"/blog/[slug]">["params"];
+}) => {
+  const { slug } = await params;
   const post = await getPost(slug);
 
   if (!post) notFound();
@@ -76,7 +93,7 @@ export default async function Page(props: PageProps<"/blog/[slug]">) {
   const readTime = getReadTime(post.content);
 
   return (
-    <section className="mx-auto flex w-full max-w-2xl flex-col">
+    <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -147,6 +164,6 @@ export default async function Page(props: PageProps<"/blog/[slug]">) {
       <article className="prose">
         <CustomMDX source={post.content} />
       </article>
-    </section>
+    </>
   );
-}
+};

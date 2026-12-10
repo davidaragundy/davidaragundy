@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { JsonLd } from "@/shared/components/json-ld";
-import { AUTHOR_USERNAME, BASE_URL, SITE_NAME } from "@/shared/constants/app";
+import {
+  AUTHOR_USERNAME,
+  BASE_URL,
+  RSS_ALTERNATE,
+  SITE_NAME,
+} from "@/shared/constants/app";
 import {
   PERSON_ID,
   PERSON_SCHEMA,
@@ -11,6 +17,10 @@ import {
 
 import { PostCard } from "@/features/blog/components/post-card";
 import { getPostSummaries } from "@/features/blog/queries/get-posts";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: RSS_ALTERNATE },
+};
 
 const LATEST_POSTS_COUNT = 2;
 

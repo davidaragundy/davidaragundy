@@ -19,10 +19,10 @@ const components = {
   Table,
 };
 
-export const CustomMDX = (props: React.ComponentProps<typeof MDXRemote>) => (
+export const CustomMDX = ({ source }: { source: string }) => (
   <MDXRemote
-    {...props}
-    components={{ ...components, ...props.components }}
-    options={{ blockJS: false, ...props.options }}
+    source={source}
+    components={components}
+    options={{ blockJS: false }}
   />
 );

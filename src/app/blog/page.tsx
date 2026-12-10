@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import {
   BLOG_DESCRIPTION,
   BLOG_TITLE,
+  RSS_ALTERNATE,
   SITE_LOCALE,
   SITE_NAME,
   X_HANDLE,
@@ -14,7 +15,7 @@ import { getPostSummaries } from "@/features/blog/queries/get-posts";
 export const metadata: Metadata = {
   title: BLOG_TITLE,
   description: BLOG_DESCRIPTION,
-  alternates: { canonical: "/blog" },
+  alternates: { canonical: "/blog", types: RSS_ALTERNATE },
   openGraph: {
     title: BLOG_TITLE,
     description: BLOG_DESCRIPTION,

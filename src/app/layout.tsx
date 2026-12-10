@@ -13,6 +13,7 @@ import {
   SITE_DESCRIPTION,
   SITE_LOCALE,
   SITE_NAME,
+  RSS_ALTERNATE,
   X_HANDLE,
 } from "@/shared/constants/app";
 
@@ -28,10 +29,9 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: AUTHOR_NAME, url: BASE_URL }],
   creator: AUTHOR_NAME,
-  alternates: {
-    canonical: "/",
-    types: { "application/rss+xml": `${BASE_URL}/rss` },
-  },
+  // No canonical here: it would be inherited by pages that don't set their own,
+  // such as not-found pages, and point them at the home page.
+  alternates: { types: RSS_ALTERNATE },
   openGraph: {
     title: SITE_NAME,
     description: SITE_DESCRIPTION,

@@ -2,6 +2,14 @@ import type { Route } from "next";
 
 export const BASE_URL = "https://davidaragundy.com";
 
+/**
+ * RSS autodiscovery link. Next.js replaces `alternates` per page instead of
+ * merging it, so every page that sets its own `alternates` spreads this in.
+ */
+export const RSS_ALTERNATE = {
+  "application/rss+xml": `${BASE_URL}/rss`,
+} as const;
+
 export const SITE_DOMAIN = "davidaragundy.com";
 
 export const AUTHOR_NAME = "David Aragundy";
