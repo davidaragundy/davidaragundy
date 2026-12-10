@@ -1,7 +1,5 @@
 import { getPosts, getRawPost } from "@/features/blog/queries/get-posts";
 
-export const dynamicParams = false;
-
 export async function generateStaticParams() {
   const posts = await getPosts();
 
