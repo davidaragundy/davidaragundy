@@ -100,7 +100,6 @@ const Post = async ({
           "@type": "BlogPosting",
           headline: title,
           datePublished: publishedAt,
-          dateModified: publishedAt,
           description: summary,
           keywords: post.metadata.tags,
           image: `${BASE_URL}/blog/${slug}/opengraph-image`,

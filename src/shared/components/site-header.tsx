@@ -24,6 +24,7 @@ export const SiteHeader = () => {
       <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-6 px-6">
         <Link
           href="/"
+          aria-label={`${AUTHOR_NAME} home`}
           className="flex cursor-pointer items-center gap-2.5 text-sm font-medium tracking-tight transition-opacity hover:opacity-80"
         >
           <Image
@@ -32,7 +33,7 @@ export const SiteHeader = () => {
             width={26}
             height={26}
             className="size-[26px] rounded-full object-cover"
-            priority
+            loading="eager"
           />
           <span className="hidden sm:inline">{AUTHOR_NAME}</span>
         </Link>

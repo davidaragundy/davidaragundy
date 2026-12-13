@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/shared/components/json-ld";
 import {
+  BASE_URL,
   BLOG_DESCRIPTION,
   BLOG_TITLE,
   RSS_ALTERNATE,
@@ -8,6 +10,7 @@ import {
   SITE_NAME,
   X_HANDLE,
 } from "@/shared/constants/app";
+import { PERSON_REFERENCE, WEBSITE_ID } from "@/shared/constants/schema";
 
 import { PostsExplorer } from "@/features/blog/components/posts-explorer";
 import { getPostSummaries } from "@/features/blog/queries/get-posts";
@@ -38,6 +41,24 @@ export default async function Page() {
 
   return (
     <section className="flex flex-col gap-10">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: BLOG_TITLE,
+          description: BLOG_DESCRIPTION,
+          url: `${BASE_URL}/blog`,
+          isPartOf: { "@id": WEBSITE_ID },
+          author: PERSON_REFERENCE,
+          blogPost: posts.map(({ slug, title, publishedAt }) => ({
+            "@type": "BlogPosting",
+            headline: title,
+            url: `${BASE_URL}/blog/${slug}`,
+            datePublished: publishedAt,
+            author: PERSON_REFERENCE,
+          })),
+        }}
+      />
       <header className="flex flex-col gap-3">
         <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
           the blog, or whatever
