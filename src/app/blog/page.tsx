@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/shared/components/json-ld";
 import {
+  BASE_URL,
   BLOG_DESCRIPTION,
   BLOG_TITLE,
   RSS_ALTERNATE,
@@ -8,6 +10,7 @@ import {
   SITE_NAME,
   X_HANDLE,
 } from "@/shared/constants/app";
+import { PERSON_REFERENCE, WEBSITE_ID } from "@/shared/constants/schema";
 
 import { PostsExplorer } from "@/features/blog/components/posts-explorer";
 import { getPostSummaries } from "@/features/blog/queries/get-posts";
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
   description: BLOG_DESCRIPTION,
   alternates: { canonical: "/blog", types: RSS_ALTERNATE },
   openGraph: {
-    title: BLOG_TITLE,
+    title: `${BLOG_TITLE} | ${SITE_NAME}`,
     description: BLOG_DESCRIPTION,
     type: "website",
     url: "/blog",
@@ -26,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: BLOG_TITLE,
+    title: `${BLOG_TITLE} | ${SITE_NAME}`,
     description: BLOG_DESCRIPTION,
     site: X_HANDLE,
     creator: X_HANDLE,
@@ -38,9 +41,27 @@ export default async function Page() {
 
   return (
     <section className="flex flex-col gap-10">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: BLOG_TITLE,
+          description: BLOG_DESCRIPTION,
+          url: `${BASE_URL}/blog`,
+          isPartOf: { "@id": WEBSITE_ID },
+          author: PERSON_REFERENCE,
+          blogPost: posts.map(({ slug, title, publishedAt }) => ({
+            "@type": "BlogPosting",
+            headline: title,
+            url: `${BASE_URL}/blog/${slug}`,
+            datePublished: publishedAt,
+            author: PERSON_REFERENCE,
+          })),
+        }}
+      />
       <header className="flex flex-col gap-3">
         <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
-          the blog, or whatever
+          {BLOG_TITLE}
         </h1>
 
         <p className="text-muted-foreground max-w-xl">{BLOG_DESCRIPTION}</p>

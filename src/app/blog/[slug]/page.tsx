@@ -100,7 +100,6 @@ const Post = async ({
           "@type": "BlogPosting",
           headline: title,
           datePublished: publishedAt,
-          dateModified: publishedAt,
           description: summary,
           keywords: post.metadata.tags,
           image: `${BASE_URL}/blog/${slug}/opengraph-image`,
@@ -152,7 +151,13 @@ const Post = async ({
               className="size-7 rounded-full object-cover"
             />
 
-            <span className="text-foreground">{AUTHOR_NAME}</span>
+            <Link
+              href="/"
+              rel="author"
+              className="text-foreground hover:underline"
+            >
+              {AUTHOR_NAME}
+            </Link>
           </div>
 
           <PostMeta publishedAt={publishedAt} readTime={readTime} slug={slug} />

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import { JsonLd } from "@/shared/components/json-ld";
 import {
+  AUTHOR_NAME,
   AUTHOR_USERNAME,
   BASE_URL,
   RSS_ALTERNATE,
@@ -56,20 +57,20 @@ export default async function Page() {
 
       <section className="flex max-w-2xl flex-col gap-6">
         <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
-          i do and build stuff. results may vary.
+          {AUTHOR_NAME}
         </h1>
 
         <p className="text-muted-foreground text-lg leading-8">
-          {`i guess this space is supposed to be full of deep revelations,
-          but talk is cheap. i like to think i know how to build stuff and
-          occasionally, it actually works. if you are curious, check out my
-          profiles to see the proof (or the wreckage).`}
-        </p>
-
-        <p className="text-muted-foreground">
-          regards,
-          <br />
-          David Aragundy
+          i build websites and apps. results may vary. check out my{" "}
+          <Link className="underline underline-offset-4" href="/projects">
+            web projects
+          </Link>{" "}
+          to see the proof (or the wreckage), from the WiDS Guayaquil conference
+          site to Twittesia, where everything disappears after 24 hours. i also{" "}
+          <Link className="underline underline-offset-4" href="/blog">
+            write about software and AI
+          </Link>
+          .
         </p>
       </section>
 

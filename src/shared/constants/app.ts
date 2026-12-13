@@ -34,17 +34,20 @@ export const EMAIL = "hi@aragundy.com";
 
 export const SITE_NAME = "David Aragundy";
 
+export const HOME_TITLE = `${AUTHOR_NAME} | Web Projects and Blog`;
+
 export const SITE_DESCRIPTION =
-  "I like to think I know how to build stuff, and occasionally it actually works.";
+  "Explore David Aragundy’s web projects, from the WiDS Guayaquil conference site to Twittesia, and read his thoughts on AI and software development.";
 
 export const BLOG_TITLE = "Blog";
 
-export const BLOG_DESCRIPTION = "Things I wrote down before I forgot them.";
+export const BLOG_DESCRIPTION =
+  "David Aragundy’s notes on writing software, working with AI and the parts of the job that still need a human.";
 
 export const PROJECTS_TITLE = "Projects";
 
 export const PROJECTS_DESCRIPTION =
-  "Things I've built, and a few I'm still building.";
+  "Web projects by David Aragundy, including WiDS Guayaquil, TAWS and Twittesia. Try the live sites or explore the source code.";
 
 export const SITE_LOCALE = "en_US";
 

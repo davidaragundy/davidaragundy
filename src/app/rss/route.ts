@@ -1,5 +1,6 @@
 import {
   AUTHOR_NAME,
+  EMAIL,
   BASE_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -47,7 +48,7 @@ export async function GET() {
     <link>${BASE_URL}</link>
     <description>${escapeXml(SITE_DESCRIPTION)}</description>
     <language>en-us</language>
-    <managingEditor>${escapeXml(AUTHOR_NAME)}</managingEditor>
+    <managingEditor>${escapeXml(EMAIL)} (${escapeXml(AUTHOR_NAME)})</managingEditor>
     <atom:link href="${BASE_URL}/rss" rel="self" type="application/rss+xml" />
 ${itemsXml}
   </channel>
