@@ -151,13 +151,7 @@ const Post = async ({
               className="size-7 rounded-full object-cover"
             />
 
-            <Link
-              href="/"
-              rel="author"
-              className="text-foreground hover:underline"
-            >
-              {AUTHOR_NAME}
-            </Link>
+            <span className="text-foreground">{AUTHOR_NAME}</span>
           </div>
 
           <PostMeta publishedAt={publishedAt} readTime={readTime} slug={slug} />

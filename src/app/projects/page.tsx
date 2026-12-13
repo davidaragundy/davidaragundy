@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: PROJECTS_DESCRIPTION,
   alternates: { canonical: "/projects", types: RSS_ALTERNATE },
   openGraph: {
-    title: `${PROJECTS_TITLE} | ${SITE_NAME}`,
+    title: PROJECTS_TITLE,
     description: PROJECTS_DESCRIPTION,
     type: "website",
     url: "/projects",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${PROJECTS_TITLE} | ${SITE_NAME}`,
+    title: PROJECTS_TITLE,
     description: PROJECTS_DESCRIPTION,
     site: X_HANDLE,
     creator: X_HANDLE,
@@ -62,7 +62,7 @@ export default function Page() {
       />
       <header className="flex flex-col gap-3">
         <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
-          {PROJECTS_TITLE}
+          the proof, or the wreckage
         </h1>
 
         <p className="text-muted-foreground max-w-xl">{PROJECTS_DESCRIPTION}</p>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: BLOG_DESCRIPTION,
   alternates: { canonical: "/blog", types: RSS_ALTERNATE },
   openGraph: {
-    title: `${BLOG_TITLE} | ${SITE_NAME}`,
+    title: BLOG_TITLE,
     description: BLOG_DESCRIPTION,
     type: "website",
     url: "/blog",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BLOG_TITLE} | ${SITE_NAME}`,
+    title: BLOG_TITLE,
     description: BLOG_DESCRIPTION,
     site: X_HANDLE,
     creator: X_HANDLE,
@@ -61,7 +61,7 @@ export default async function Page() {
       />
       <header className="flex flex-col gap-3">
         <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
-          {BLOG_TITLE}
+          the blog, or whatever
         </h1>
 
         <p className="text-muted-foreground max-w-xl">{BLOG_DESCRIPTION}</p>

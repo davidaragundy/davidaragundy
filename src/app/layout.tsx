@@ -10,7 +10,6 @@ import { SiteHeader } from "@/shared/components/site-header";
 import {
   AUTHOR_NAME,
   BASE_URL,
-  HOME_TITLE,
   SITE_DESCRIPTION,
   SITE_LOCALE,
   SITE_NAME,
@@ -23,7 +22,7 @@ import "@/shared/styles/globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: HOME_TITLE,
+    default: SITE_NAME,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -34,7 +33,7 @@ export const metadata: Metadata = {
   // such as not-found pages, and point them at the home page.
   alternates: { types: RSS_ALTERNATE },
   openGraph: {
-    title: HOME_TITLE,
+    title: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: BASE_URL,
     siteName: SITE_NAME,
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: HOME_TITLE,
+    title: SITE_NAME,
     description: SITE_DESCRIPTION,
     site: X_HANDLE,
     creator: X_HANDLE,
