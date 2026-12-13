@@ -1,9 +1,12 @@
-# i do and build stuff. results may vary.
+# [David Aragundy](https://davidaragundy.com)
 
-i guess this space is supposed to be full of deep revelations,
-but talk is cheap. i like to think i know how to build stuff and
-occasionally, it actually works. if you are curious, check out my
-profiles to see the proof (or the wreckage).
+i build websites and apps. results may vary.
 
-regards, or whatever,\
-David Aragundy
+I worked on the [WiDS Guayaquil](https://wids.espol.edu.ec) conference site and
+[TAWS](https://taws.espol.edu.ec) at ESPOL. I also built
+[Twittesia](https://twittesia.aragundy.com), where posts, comments and chats
+disappear after 24 hours.
+
+[Projects](https://davidaragundy.com/projects) · [Blog](https://davidaragundy.com/blog) · [RSS](https://davidaragundy.com/rss) · [LinkedIn](https://www.linkedin.com/in/davidaragundy/) · [X](https://x.com/davidaragundy)
+
+[Run the site locally](https://github.com/davidaragundy/davidaragundy/blob/main/CONTRIBUTING.md)
