@@ -76,12 +76,9 @@ export default function Page() {
       />
 
       <header className="flex flex-col gap-3">
-        {/* Google titles its links from the h1, so keep the plain name there. */}
-        <h1 className="sr-only">{PROJECTS_TITLE}</h1>
-
-        <p className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
+        <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
           the proof, or the wreckage
-        </p>
+        </h1>
 
         <p className="text-muted-foreground max-w-xl">{PROJECTS_TAGLINE}</p>
       </header>
