@@ -57,10 +57,18 @@ export const PROJECTS_TITLE = "Projects";
 export const PROJECTS_TAGLINE =
   "Things I've built, and a few I'm still building.";
 
+export const ABOUT_TITLE = "About";
+
+export const ABOUT_TAGLINE = "An unbiased review of me, by me.";
+
+export const ABOUT_DESCRIPTION =
+  "About David Aragundy. I build websites and apps, break them, and fix them before anyone notices. Allegedly the goat.";
+
 export const SITE_LOCALE = "en_US";
 
 export const navItems: { href: Route; name: string }[] = [
   { href: "/", name: "Home" },
   { href: "/blog", name: "Blog" },
   { href: "/projects", name: "Projects" },
+  { href: "/about", name: "About" },
 ];
