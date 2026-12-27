@@ -55,6 +55,8 @@ fn vs_main(
   // Stay out of the way of the copy, then fade out before the posts.
   let across = center.x / field.size.x;
   light *= mix(0.22, 1.0, smoothstep(0.38, 0.8, across));
+  // On narrow screens the copy spans the full width, so stay dimmer everywhere.
+  light *= mix(0.4, 1.0, smoothstep(520.0, 1000.0, field.size.x));
 
   let to_pointer = center - field.pointer.xy;
   let near = exp(-dot(to_pointer, to_pointer) / 13000.0) * field.pointer.z;
