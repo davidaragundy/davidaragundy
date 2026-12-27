@@ -5,11 +5,13 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { Separator } from "@/shared/components/ui/separator";
+import { BreadcrumbJsonLd } from "@/shared/components/breadcrumb-json-ld";
 import { JsonLd } from "@/shared/components/json-ld";
 import {
   AUTHOR_NAME,
   AVATAR_URL,
   BASE_URL,
+  BLOG_TITLE,
   SITE_LOCALE,
   RSS_ALTERNATE,
   SITE_NAME,
@@ -111,6 +113,14 @@ const Post = async ({
             "@id": `${BASE_URL}/blog/${slug}`,
           },
         }}
+      />
+
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: BLOG_TITLE, path: "/blog" },
+          { name: title, path: `/blog/${slug}` },
+        ]}
       />
 
       <nav

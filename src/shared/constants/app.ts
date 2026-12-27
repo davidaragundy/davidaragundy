@@ -34,16 +34,27 @@ export const EMAIL = "hi@aragundy.com";
 
 export const SITE_NAME = "David Aragundy";
 
-export const SITE_DESCRIPTION =
+/**
+ * `*_TAGLINE` is copy for people: page intros and share images.
+ * `*_DESCRIPTION` is for search results, so it says plainly who and what the
+ * page is about. Google ignores descriptions that don't.
+ */
+export const SITE_TAGLINE =
   "I like to think I know how to build stuff, and occasionally it actually works.";
+
+export const SITE_DESCRIPTION =
+  "The personal site of David Aragundy (@davidaragundy). I build websites and apps, and write about AI and software.";
 
 export const BLOG_TITLE = "Blog";
 
-export const BLOG_DESCRIPTION = "Things I wrote down before I forgot them.";
+export const BLOG_TAGLINE = "Things I wrote down before I forgot them.";
+
+export const BLOG_DESCRIPTION =
+  "David Aragundy's blog. Posts about AI, software and careers, written down before I forgot them.";
 
 export const PROJECTS_TITLE = "Projects";
 
-export const PROJECTS_DESCRIPTION =
+export const PROJECTS_TAGLINE =
   "Things I've built, and a few I'm still building.";
 
 export const SITE_LOCALE = "en_US";

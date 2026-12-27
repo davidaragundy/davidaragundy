@@ -5,7 +5,7 @@ import {
   OG_SIZE,
   OGImage,
 } from "@/shared/components/og-image";
-import { SITE_DESCRIPTION, SITE_NAME } from "@/shared/constants/app";
+import { SITE_NAME, SITE_TAGLINE } from "@/shared/constants/app";
 import { loadOGFonts } from "@/shared/utils/load-og-fonts";
 
 import { getPost, getPosts } from "@/features/blog/queries/get-posts";
@@ -31,7 +31,7 @@ export default async function Image({
   return new ImageResponse(
     <OGImage
       title={post?.metadata.title ?? SITE_NAME}
-      description={post?.metadata.summary ?? SITE_DESCRIPTION}
+      description={post?.metadata.summary ?? SITE_TAGLINE}
     />,
     { ...size, fonts: await loadOGFonts() },
   );
