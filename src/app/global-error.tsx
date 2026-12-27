@@ -21,8 +21,8 @@ export default function GlobalError({
           alignItems: "center",
           justifyContent: "center",
           padding: "1rem",
-          background: "#0a0a0a",
-          color: "#fafafa",
+          background: "#000000",
+          color: "#ededed",
           colorScheme: "dark",
           fontFamily:
             "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",

@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
 
-import { AUTHOR_NAME, AVATAR_URL, navItems } from "@/shared/constants/app";
+import { Logo } from "@/shared/components/logo";
+import { AUTHOR_NAME, navItems } from "@/shared/constants/app";
 import { useScrolled } from "@/shared/hooks/use-scrolled";
 
 export const SiteHeader = () => {
@@ -27,14 +27,7 @@ export const SiteHeader = () => {
           aria-label={`${AUTHOR_NAME} home`}
           className="flex cursor-pointer items-center gap-2.5 text-sm font-medium tracking-tight transition-opacity hover:opacity-80"
         >
-          <Image
-            src={AVATAR_URL}
-            alt=""
-            width={26}
-            height={26}
-            className="size-[26px] rounded-full object-cover"
-            loading="eager"
-          />
+          <Logo className="h-[22px] w-auto" />
           <span className="hidden sm:inline">{AUTHOR_NAME}</span>
         </Link>
 

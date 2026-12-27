@@ -5,6 +5,7 @@ import { BreadcrumbJsonLd } from "@/shared/components/breadcrumb-json-ld";
 import { JsonLd } from "@/shared/components/json-ld";
 import {
   ABOUT_DESCRIPTION,
+  ABOUT_HEADING,
   ABOUT_TAGLINE,
   ABOUT_TITLE,
   AUTHOR_NAME,
@@ -61,7 +62,7 @@ export default function Page() {
 
       <header className="flex flex-col gap-3">
         <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
-          the goat, or the liability
+          {ABOUT_HEADING}
         </h1>
 
         <p className="text-muted-foreground max-w-xl">{ABOUT_TAGLINE}</p>

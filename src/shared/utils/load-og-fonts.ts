@@ -8,7 +8,11 @@ import { cacheLife } from "next/cache";
  * woff2, which satori cannot parse — so the TTFs are vendored here, as the
  * Next.js docs recommend. Build-time only; never shipped to the client.
  *
- * Cached so the OG images and icons that use it can still be prerendered.
+ * They are the package's TTFs minus the GPOS (kerning) table. Satori draws words
+ * with kerning but measures them without it, which leaves uneven gaps between
+ * words, and it has no option to turn kerning off.
+ *
+ * Cached so the OG images that use it can still be prerendered.
  */
 const FONTS_DIR = path.join(process.cwd(), "src", "shared", "fonts");
 
@@ -27,9 +31,9 @@ export const loadOGFonts = async () => {
   "use cache";
   cacheLife("max");
 
-  const [regular, bold] = await Promise.all([
+  const [regular, medium] = await Promise.all([
     readFont("Geist-Regular.ttf"),
-    readFont("Geist-Bold.ttf"),
+    readFont("Geist-Medium.ttf"),
   ]);
 
   return [
@@ -41,8 +45,8 @@ export const loadOGFonts = async () => {
     },
     {
       name: "Geist",
-      data: bold,
-      weight: 700 as const,
+      data: medium,
+      weight: 500 as const,
       style: "normal" as const,
     },
   ];

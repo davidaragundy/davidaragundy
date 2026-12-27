@@ -16,8 +16,6 @@ export const AUTHOR_NAME = "David Aragundy";
 
 export const AUTHOR_USERNAME = "davidaragundy";
 
-export const AUTHOR_INITIALS = "DA";
-
 export const AVATAR_URL = "/pfp.jpeg";
 
 export const X_HANDLE = "@davidaragundy";
@@ -35,6 +33,7 @@ export const EMAIL = "hi@aragundy.com";
 export const SITE_NAME = "David Aragundy";
 
 /**
+ * `*_HEADING` is the big line at the top of the page and on its share image.
  * `*_TAGLINE` is copy for people: page intros and share images.
  * `*_DESCRIPTION` is for search results, so it says plainly who and what the
  * page is about. Google ignores descriptions that don't.
@@ -47,6 +46,8 @@ export const SITE_DESCRIPTION =
 
 export const BLOG_TITLE = "Blog";
 
+export const BLOG_HEADING = "the notes, or the nonsense";
+
 export const BLOG_TAGLINE = "Things I wrote down before I forgot them.";
 
 export const BLOG_DESCRIPTION =
@@ -54,10 +55,14 @@ export const BLOG_DESCRIPTION =
 
 export const PROJECTS_TITLE = "Projects";
 
+export const PROJECTS_HEADING = "the proof, or the wreckage";
+
 export const PROJECTS_TAGLINE =
   "Things I've built, and a few I'm still building.";
 
 export const ABOUT_TITLE = "About";
+
+export const ABOUT_HEADING = "the goat, or the liability";
 
 export const ABOUT_TAGLINE = "An unbiased review of me, by me.";
 
