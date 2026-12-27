@@ -49,12 +49,12 @@ export const PostActions = ({ slug }: { slug: string }) => {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="start">
-        <DropdownMenuItem onClick={() => copy("url")}>
+        <DropdownMenuItem onSelect={() => copy("url")}>
           <Link2 />
           Copy URL
         </DropdownMenuItem>
 
-        <DropdownMenuItem onClick={() => copy("markdown")}>
+        <DropdownMenuItem onSelect={() => copy("markdown")}>
           <FileText />
           Copy Markdown
         </DropdownMenuItem>

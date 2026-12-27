@@ -101,7 +101,6 @@ export const PostsExplorer = ({ posts }: { posts: PostSummary[] }) => {
           <Button
             size="icon"
             variant="outline"
-            nativeButton={false}
             // oxlint-disable-next-line nextjs/no-html-link-for-pages -- /rss is a route handler, not a page
             render={<a href="/rss" aria-label="RSS feed" />}
             className="cursor-pointer rounded-full"

@@ -22,7 +22,6 @@ export default function NotFound() {
 
       <Button
         variant="outline"
-        nativeButton={false}
         render={<Link href="/" />}
         className="mt-2 cursor-pointer"
       >

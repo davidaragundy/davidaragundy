@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## UI components
+
+`src/shared/components/ui/` holds shadcn components (`ui-sdk-nova` style) built on UI SDK. Before using or changing them, read `node_modules/@ui-sdk/react/docs/llms.txt` and the page for the component in `node_modules/@ui-sdk/react/docs/components/`. `@ui-sdk/react` and `@ui-sdk/core` are in beta, so keep both pinned to the same exact version.
