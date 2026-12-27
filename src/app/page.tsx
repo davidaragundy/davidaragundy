@@ -17,6 +17,7 @@ import {
 
 import { PostCard } from "@/features/blog/components/post-card";
 import { getPostSummaries } from "@/features/blog/queries/get-posts";
+import { Hero } from "@/features/wreckage/components/hero";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/", types: RSS_ALTERNATE },
@@ -54,24 +55,7 @@ export default async function Page() {
         }}
       />
 
-      <section className="flex max-w-2xl flex-col gap-6">
-        <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
-          i do and build stuff. results may vary.
-        </h1>
-
-        <p className="text-muted-foreground text-lg leading-8">
-          {`i guess this space is supposed to be full of deep revelations,
-          but talk is cheap. i like to think i know how to build stuff and
-          occasionally, it actually works. if you are curious, check out my
-          profiles to see the proof (or the wreckage).`}
-        </p>
-
-        <p className="text-muted-foreground">
-          regards,
-          <br />
-          David Aragundy
-        </p>
-      </section>
+      <Hero />
 
       {latestPosts.length > 0 ? (
         // data-nosnippet: Google was using card text to describe this page.

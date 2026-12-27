@@ -1,3 +1,6 @@
 allowBuilds:
   "@vercel/speed-insights": true
   sharp: true
+  # Node-only GPU bindings pulled in by vgpu. We only render in the browser.
+  "@vgpu/adapter-node": false
+  webgpu: false
