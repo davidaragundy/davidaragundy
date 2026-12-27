@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
+import { BreadcrumbJsonLd } from "@/shared/components/breadcrumb-json-ld";
 import { JsonLd } from "@/shared/components/json-ld";
 import {
   BASE_URL,
   BLOG_DESCRIPTION,
+  BLOG_TAGLINE,
   BLOG_TITLE,
   RSS_ALTERNATE,
   SITE_LOCALE,
@@ -59,15 +61,25 @@ export default async function Page() {
           })),
         }}
       />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: BLOG_TITLE, path: "/blog" },
+        ]}
+      />
+
       <header className="flex flex-col gap-3">
         <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
           the blog, or whatever
         </h1>
 
-        <p className="text-muted-foreground max-w-xl">{BLOG_DESCRIPTION}</p>
+        <p className="text-muted-foreground max-w-xl">{BLOG_TAGLINE}</p>
       </header>
 
-      <PostsExplorer posts={posts} />
+      {/* data-nosnippet: Google was using card text to describe this page. */}
+      <div data-nosnippet>
+        <PostsExplorer posts={posts} />
+      </div>
     </section>
   );
 }
