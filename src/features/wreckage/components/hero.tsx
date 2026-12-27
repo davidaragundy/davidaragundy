@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 import { HEADLINES } from "@/features/wreckage/data/headlines";
@@ -25,120 +25,90 @@ const getFloors = () =>
   });
 
 /**
- * The home page intro. Server-rendered as plain text; where the GPU allows it, a
- * dot field fades in behind and one word in the copy turns out to be load-bearing.
+ * The home page intro. Server-rendered as plain text; where the GPU allows it,
+ * one word in the copy turns out to be load-bearing.
  */
 export const Hero = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
-  const engineRef = useRef<Engine>(undefined);
+  const engineRef = useRef<Promise<Engine>>(undefined);
   const busyRef = useRef(false);
-  const [isReady, setIsReady] = useState(false);
+  const [isArmed, setIsArmed] = useState(false);
   const [headline, setHeadline] = useState(0);
 
+  // Back to a plain page, whatever was going on.
+  const reset = () => {
+    void engineRef.current?.then((engine) => engine.dispose()).catch(() => {});
+    engineRef.current = undefined;
+    busyRef.current = false;
+    if (canvasRef.current) canvasRef.current.style.opacity = "0";
+    if (headlineRef.current) headlineRef.current.style.opacity = "";
+    setIsArmed(false);
+  };
+  const onReset = useEffectEvent(reset);
+
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const title = headlineRef.current;
-    if (!canvas || !title) return;
-
-    const abort = new AbortController();
-    const { signal } = abort;
-
-    // Back to a plain page, whatever was going on.
-    const reset = () => {
-      engineRef.current?.dispose();
-      engineRef.current = undefined;
-      busyRef.current = false;
-      canvas.style.opacity = "0";
-      title.style.opacity = "";
-      setIsReady(false);
-    };
-    const stop = () => {
-      if (signal.aborted) return;
-      abort.abort();
-      reset();
-    };
-
-    const layout = () => {
-      const floor = Math.min(...getFloors().map(({ top }) => top));
-      const height = Number.isFinite(floor) ? floor : window.innerHeight;
-      canvas.style.height = `${Math.ceil(height) + CANVAS_OVERLAP}px`;
-      engineRef.current?.setFloor(height);
-    };
-
-    const start = async () => {
-      if (!(await canRender()) || signal.aborted) return;
-      const { startEngine } =
-        await import("@/features/wreckage/engine/start-engine");
-      if (signal.aborted) return;
-
-      layout();
-      const engine = await startEngine(canvas);
-      if (signal.aborted) return engine.dispose();
-      engineRef.current = engine;
-      void engine.lost.then(stop);
-      layout();
-
-      const resize = new ResizeObserver(layout);
-      resize.observe(document.body);
-      const intersection = new IntersectionObserver(([entry]) =>
-        engine.setVisible(entry?.isIntersecting ?? true),
-      );
-      intersection.observe(canvas);
-      signal.addEventListener("abort", () => {
-        resize.disconnect();
-        intersection.disconnect();
-      });
-
-      window.addEventListener(
-        "pointermove",
-        ({ pageX, pageY, pointerType }) =>
-          engine.setPointer(pageX, pageY, pointerType === "mouse"),
-        { passive: true, signal },
-      );
-      document.documentElement.addEventListener(
-        "pointerleave",
-        ({ pageX, pageY }) => engine.setPointer(pageX, pageY, false),
-        { signal },
-      );
-
-      canvas.style.opacity = "1";
-      setIsReady(true);
+    let isCurrent = true;
+    void canRender().then((can) => {
+      if (!can || !isCurrent) return;
+      setIsArmed(true);
       console.info("talk is cheap. clicking on the wreckage is free.");
-    };
-
-    // Decoration waits until the page is done with everything that matters.
-    const idle =
-      "requestIdleCallback" in window
-        ? window.requestIdleCallback
-        : (callback: () => void) => window.setTimeout(callback, 200);
-    idle(() => {
-      if (signal.aborted) return;
-      start().catch(stop);
     });
 
-    return stop;
+    return () => {
+      isCurrent = false;
+      onReset();
+    };
   }, []);
 
-  const wreck = (trigger: HTMLElement) => {
-    const engine = engineRef.current;
-    const title = headlineRef.current;
-    if (!engine || !title || busyRef.current) return;
+  // Nothing is downloaded until someone reaches for the word.
+  const load = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    engineRef.current ??= (async () => {
+      const { startEngine } =
+        await import("@/features/wreckage/engine/start-engine");
+      return startEngine(canvas);
+    })();
+
+    const loading = engineRef.current;
+    const onLost = () => {
+      if (engineRef.current === loading) reset();
+    };
+    loading.then((engine) => engine.lost.then(onLost)).catch(onLost);
+    return loading;
+  };
+
+  const wreck = async (trigger: HTMLElement) => {
+    if (busyRef.current) return;
     busyRef.current = true;
 
+    const loading = load();
+    const engine = await loading?.catch(() => undefined);
+    const canvas = canvasRef.current;
+    const title = headlineRef.current;
+    if (!engine || !canvas || !title || engineRef.current !== loading) return;
+
+    const floors = getFloors();
     const word = trigger.getBoundingClientRect();
     const origin: [number, number] = [
       word.left + word.width / 2 + window.scrollX,
       word.top + word.height / 2 + window.scrollY,
     ];
-    const next = (headline + 1) % HEADLINES.length;
+    const ground = Math.min(...floors.map(({ top }) => top));
+    canvas.style.height = `${Math.ceil(Number.isFinite(ground) ? ground : window.innerHeight) + CANVAS_OVERLAP}px`;
+    canvas.style.opacity = "1";
 
     // Measure both headlines in place. The debris is drawn before the next paint,
     // so the swap is never visible.
     const from = sampleText(title, engine.dpr);
-    flushSync(() => setHeadline(next));
+    flushSync(() => setHeadline((headline + 1) % HEADLINES.length));
     const to = sampleText(title, engine.dpr);
-    const floors = getFloors();
+    if (!from.count || !to.count) {
+      busyRef.current = false;
+      return;
+    }
 
     title.style.opacity = "0";
     engine.wreck({
@@ -158,7 +128,7 @@ export const Hero = () => {
       <canvas
         ref={canvasRef}
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-dvh w-full opacity-0 transition-opacity duration-1000"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-dvh w-full opacity-0"
       />
 
       <h1
@@ -174,10 +144,12 @@ export const Hero = () => {
           but talk is cheap. i like to think i know how to build stuff and
           occasionally, it actually works. if you are curious, check out my
           profiles to see the proof (or the `}
-        {isReady ? (
+        {isArmed ? (
           <button
             type="button"
-            onClick={({ currentTarget }) => wreck(currentTarget)}
+            onPointerEnter={() => void load()}
+            onFocus={() => void load()}
+            onClick={({ currentTarget }) => void wreck(currentTarget)}
             className="hover:text-foreground cursor-pointer transition-colors"
           >
             wreckage
