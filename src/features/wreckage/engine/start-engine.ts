@@ -18,6 +18,8 @@ const FLOATS_PER_PARTICLE = 8;
 const REBUILD_AT = 2.6;
 const DONE_AT = 5.5;
 const FADE = 0.2;
+/** On a GPU too slow to keep up, stop here so the headline always comes back. */
+const GIVE_UP_AFTER = 9;
 const NO_FLOOR = [0, -1, 0, 0];
 
 export type WreckOptions = {
@@ -106,11 +108,14 @@ export const startEngine = async (
       // Starts below zero so the first frame shows the headline intact.
       let elapsed = -1;
       let rebuilt = false;
+      const startedAt = performance.now();
 
       loop = frameLoop(gpu, (frame) => {
         // A background tab can hand us one huge step; don't launch debris into orbit.
-        const delta = elapsed < 0 ? 0 : Math.min(time.deltaTime, 1 / 30);
+        const delta = elapsed < 0 ? 0 : Math.min(time.deltaTime, 1 / 15);
         elapsed = Math.max(elapsed, 0) + delta;
+        if (performance.now() - startedAt > GIVE_UP_AFTER * 1000)
+          elapsed = DONE_AT;
 
         const size = [screen.size[0] / screen.dpr, screen.size[1] / screen.dpr];
         simulate.set({

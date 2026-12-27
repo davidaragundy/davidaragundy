@@ -37,18 +37,21 @@ export const Hero = () => {
   const [headline, setHeadline] = useState(0);
 
   // Back to a plain page, whatever was going on.
-  const reset = () => {
+  const reset = (canvas = canvasRef.current, title = headlineRef.current) => {
     void engineRef.current?.then((engine) => engine.dispose()).catch(() => {});
     engineRef.current = undefined;
     busyRef.current = false;
-    if (canvasRef.current) canvasRef.current.style.opacity = "0";
-    if (headlineRef.current) headlineRef.current.style.opacity = "";
+    if (canvas) canvas.style.opacity = "0";
+    if (title) title.style.opacity = "";
     setIsArmed(false);
   };
   const onReset = useEffectEvent(reset);
 
   useEffect(() => {
     let isCurrent = true;
+    // Refs are already cleared when the cleanup runs, so hold on to the elements.
+    const canvas = canvasRef.current;
+    const title = headlineRef.current;
     void canRender().then((can) => {
       if (!can || !isCurrent) return;
       setIsArmed(true);
@@ -57,7 +60,7 @@ export const Hero = () => {
 
     return () => {
       isCurrent = false;
-      onReset();
+      onReset(canvas, title);
     };
   }, []);
 
