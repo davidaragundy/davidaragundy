@@ -1,14 +1,11 @@
 import { ImageResponse } from "next/og";
 
 import { AppIcon } from "@/shared/components/app-icon";
-import { loadOGFonts } from "@/shared/utils/load-og-fonts";
 
-export const size = { width: 32, height: 32 };
+// A multiple of 48, which is what Google asks for in search results.
+export const size = { width: 96, height: 96 };
 export const contentType = "image/png";
 
-export default async function Icon() {
-  return new ImageResponse(<AppIcon size={size.width} />, {
-    ...size,
-    fonts: await loadOGFonts(),
-  });
+export default function Icon() {
+  return new ImageResponse(<AppIcon size={size.width} radius={22} />, size);
 }

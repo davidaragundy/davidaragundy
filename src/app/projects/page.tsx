@@ -6,6 +6,7 @@ import {
   AUTHOR_NAME,
   BASE_URL,
   PROJECTS_TAGLINE,
+  PROJECTS_HEADING,
   PROJECTS_TITLE,
   RSS_ALTERNATE,
   SITE_LOCALE,
@@ -77,7 +78,7 @@ export default function Page() {
 
       <header className="flex flex-col gap-3">
         <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
-          the proof, or the wreckage
+          {PROJECTS_HEADING}
         </h1>
 
         <p className="text-muted-foreground max-w-xl">{PROJECTS_TAGLINE}</p>

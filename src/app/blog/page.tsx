@@ -5,6 +5,7 @@ import { JsonLd } from "@/shared/components/json-ld";
 import {
   BASE_URL,
   BLOG_DESCRIPTION,
+  BLOG_HEADING,
   BLOG_TAGLINE,
   BLOG_TITLE,
   RSS_ALTERNATE,
@@ -70,7 +71,7 @@ export default async function Page() {
 
       <header className="flex flex-col gap-3">
         <h1 className="title text-4xl leading-[1.1] font-[450] tracking-[-0.06em] md:text-5xl">
-          the notes, or the nonsense
+          {BLOG_HEADING}
         </h1>
 
         <p className="text-muted-foreground max-w-xl">{BLOG_TAGLINE}</p>
